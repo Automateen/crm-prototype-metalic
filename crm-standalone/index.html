@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metalic CRM - Prototype</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#f8fafc',
+                        primary: '#3b82f6',
+                        'primary-foreground': '#ffffff',
+                        border: '#e2e8f0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-slate-900 h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 border-r bg-white flex flex-col justify-between p-4">
+        <div>
+            <div class="flex items-center gap-2 mb-8 px-2">
+                <div class="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold">M</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight">Metalic CRM</span>
+            </div>
+
+            <nav class="space-y-1">
+                <p class="px-2 text-xs font-semibold text-slate-400 mb-2 mt-4 uppercase">Main</p>
+                <button onclick="switchView('dashboard')" id="nav-dashboard"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-600">
+                    <i data-lucide="layout-dashboard" class="h-4 w-4"></i> Dashboard
+                </button>
+                <button onclick="switchView('leads')" id="nav-leads"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="users" class="h-4 w-4"></i> Leads
+                </button>
+                <button onclick="switchView('agents')" id="nav-agents"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="phone" class="h-4 w-4"></i> Agents
+                </button>
+                <button onclick="switchView('calendar')" id="nav-calendar"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="calendar" class="h-4 w-4"></i> Calendar
+                </button>
+                <button onclick="switchView('roi')" id="nav-roi"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="pie-chart" class="h-4 w-4"></i> ROI & Invest
+                </button>
+            </nav>
+        </div>
+
+        <div class="space-y-2">
+            <div class="p-4 rounded-xl bg-slate-900 text-white">
+                <h4 class="font-semibold text-sm mb-1">Pro Mode</h4>
+                <p class="text-xs text-slate-400 mb-3">Advanced analytics unlocked.</p>
+                <button class="w-full py-1.5 text-xs font-medium bg-white text-slate-900 rounded-md">Upgrade</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- HEADER -->
+        <header class="h-16 border-b bg-white flex items-center justify-between px-6">
+            <div class="flex items-center gap-4 flex-1">
+                <div class="relative w-96">
+                    <i data-lucide="search" class="absolute left-3 top-2.5 h-4 w-4 text-slate-400"></i>
+                    <input type="text" placeholder="Search here..."
+                        class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 text-slate-400 hover:text-slate-600"><i data-lucide="bell"
+                        class="h-5 w-5"></i></button>
+                <div class="h-9 w-9 rounded-full bg-slate-200 overflow-hidden border-2 border-white shadow-sm">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEWS -->
+        <main class="flex-1 overflow-auto bg-slate-50/50 p-8">
+
+            <!-- DASHBOARD VIEW -->
+            <div id="view-dashboard" class="view-section space-y-8">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+                    <div class="flex gap-2">
+                        <button class="px-4 py-2 text-sm font-medium border rounded-lg bg-white hover:bg-slate-50">21
+                            Oct - 21 Nov</button>
+                        <button
+                            class="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700">Export
+                            CSV</button>
+                    </div>
+                </div>
+
+                <!-- Metrics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-slate-500">Product Revenue</span>
+                            <span class="text-slate-400 text-sm">€</span>
+                        </div>
+                        <div class="text-2xl font-bold mb-1">€4,250</div>
+                        <div class="flex items-center text-xs text-green-600">
+                            <span class="bg-green-100 px-1 rounded flex items-center mr-1">+8% <i
+                                    data-lucide="arrow-up-right" class="h-3 w-3"></i></span>
+                            <span class="text-slate-500">+€1,245 this month</span>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-slate-500">Total Deals</span>
+                            <i data-lucide="users" class="h-4 w-4 text-slate-400"></i>
+                        </div>
+                        <div class="text-2xl font-bold mb-1">1,625</div>
+                        <div class="flex items-center text-xs text-red-600">
+                            <span class="bg-red-100 px-1 rounded flex items-center mr-1">-5% <i
+                                    data-lucide="arrow-down-right" class="h-3 w-3"></i></span>
+                            <span class="text-slate-500">vs last month</span>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-slate-500">Avg Reply Time</span>
+                            <i data-lucide="clock" class="h-4 w-4 text-slate-400"></i>
+                        </div>
+                        <div class="text-2xl font-bold mb-1">2h 15m</div>
+                        <div class="flex items-center text-xs text-green-600">
+                            <span class="bg-green-100 px-1 rounded flex items-center mr-1">-12% <i
+                                    data-lucide="arrow-down-right" class="h-3 w-3"></i></span>
+                            <span class="text-slate-500">faster</span>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-slate-500">Win Rate</span>
+                            <i data-lucide="trophy" class="h-4 w-4 text-slate-400"></i>
+                        </div>
+                        <div class="text-2xl font-bold mb-1">24.8%</div>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <span>Sector Avg: 20%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Placeholders (CSS Only) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <h3 class="font-semibold mb-6">Revenue Trend</h3>
+                        <div class="h-64 flex items-end gap-2 justify-between px-4 pb-4 border-b border-l">
+                            <!-- Simple CSS Bars for demo -->
+                            <div class="w-full bg-blue-100 rounded-t hover:bg-blue-200 relative group h-[40%]"><span
+                                    class="invisible group-hover:visible absolute -top-6 text-xs bg-black text-white px-1 rounded">40%</span>
+                            </div>
+                            <div class="w-full bg-blue-200 rounded-t hover:bg-blue-300 relative group h-[60%]"></div>
+                            <div class="w-full bg-blue-300 rounded-t hover:bg-blue-400 relative group h-[45%]"></div>
+                            <div class="w-full bg-blue-400 rounded-t hover:bg-blue-500 relative group h-[80%]"></div>
+                            <div class="w-full bg-blue-500 rounded-t hover:bg-blue-600 relative group h-[65%]"></div>
+                            <div class="w-full bg-blue-600 rounded-t hover:bg-blue-700 relative group h-[90%]"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 mt-2 px-4">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-xl border bg-white shadow-sm">
+                        <h3 class="font-semibold mb-4">Lead Sources</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>Cold Email</span>
+                                    <span class="font-bold">45%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>LinkedIn</span>
+                                    <span class="font-bold">30%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-blue-400 h-2 rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>Referrals</span>
+                                    <span class="font-bold">15%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEADS VIEW -->
+            <div id="view-leads" class="view-section hidden space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Leads</h1>
+                        <p class="text-slate-500">Manage your pipeline.</p>
+                    </div>
+                    <button class="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700">+
+                        New Lead</button>
+                </div>
+
+                <div class="bg-white border rounded-xl overflow-hidden shadow-sm">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-500 border-b">
+                            <tr>
+                                <th class="px-6 py-4 font-medium">Name / Company</th>
+                                <th class="px-6 py-4 font-medium">Status</th>
+                                <th class="px-6 py-4 font-medium">Priority</th>
+                                <th class="px-6 py-4 font-medium">Agent</th>
+                                <th class="px-6 py-4 font-medium text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Lead Row 1 -->
+                            <tr class="hover:bg-slate-50 cursor-pointer"
+                                onclick="openModal('Maria Garcia', 'TechFlow')">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-slate-900">Maria Garcia</div>
+                                    <div class="text-xs text-slate-500">TechFlow</div>
+                                </td>
+                                <td class="px-6 py-4"><span
+                                        class="px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">New</span>
+                                </td>
+                                <td class="px-6 py-4"><span class="text-red-500 font-medium">High</span></td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="h-6 w-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">
+                                            Y</div>
+                                        Young Alaska
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="p-1 hover:bg-slate-200 rounded"><i data-lucide="more-horizontal"
+                                            class="h-4 w-4 text-slate-400"></i></button>
+                                </td>
+                            </tr>
+                            <!-- Lead Row 2 -->
+                            <tr class="hover:bg-slate-50 cursor-pointer"
+                                onclick="openModal('John Smith', 'Innovate Inc')">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-slate-900">John Smith</div>
+                                    <div class="text-xs text-slate-500">Innovate Inc</div>
+                                </td>
+                                <td class="px-6 py-4"><span
+                                        class="px-2 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">Contacted</span>
+                                </td>
+                                <td class="px-6 py-4"><span class="text-orange-500 font-medium">Medium</span></td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">
+                                            F</div>
+                                        Felix Lee
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="p-1 hover:bg-slate-200 rounded"><i data-lucide="more-horizontal"
+                                            class="h-4 w-4 text-slate-400"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- AGENTS VIEW -->
+            <div id="view-agents" class="view-section hidden space-y-6">
+                <h1 class="text-3xl font-bold text-slate-900">Agents</h1>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border shadow-sm text-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Young Alaska"
+                            class="h-20 w-20 rounded-full mx-auto mb-4 bg-slate-100">
+                        <h3 class="font-bold text-lg">Young Alaska</h3>
+                        <p class="text-sm text-slate-500">Sales Manager</p>
+                        <div class="mt-4 grid grid-cols-2 gap-4 text-left border-t pt-4">
+                            <div>
+                                <div class="text-xs text-slate-400">Calls</div>
+                                <div class="font-bold text-slate-900">145</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Revenue</div>
+                                <div class="font-bold text-green-600">€12,500</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border shadow-sm text-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+                            class="h-20 w-20 rounded-full mx-auto mb-4 bg-slate-100">
+                        <h3 class="font-bold text-lg">Felix Lee</h3>
+                        <p class="text-sm text-slate-500">SDR Rep</p>
+                        <div class="mt-4 grid grid-cols-2 gap-4 text-left border-t pt-4">
+                            <div>
+                                <div class="text-xs text-slate-400">Calls</div>
+                                <div class="font-bold text-slate-900">320</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Revenue</div>
+                                <div class="font-bold text-green-600">€4,200</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALENDAR VIEW -->
+            <div id="view-calendar" class="view-section hidden space-y-6">
+                <h1 class="text-3xl font-bold text-slate-900">Calendar</h1>
+                <div class="grid grid-cols-7 gap-2 mb-4">
+                    <div class="p-4 bg-white border rounded-xl text-center shadow-sm">
+                        <div class="text-xs text-slate-400 uppercase">Mon</div>
+                        <div class="text-2xl font-bold">14</div>
+                    </div>
+                    <div class="p-4 bg-blue-600 text-white border-blue-600 border rounded-xl text-center shadow-md">
+                        <div class="text-xs text-blue-100 uppercase">Tue</div>
+                        <div class="text-2xl font-bold">15</div>
+                    </div>
+                    <div class="p-4 bg-white border rounded-xl text-center shadow-sm">
+                        <div class="text-xs text-slate-400 uppercase">Wed</div>
+                        <div class="text-2xl font-bold">16</div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div
+                        class="flex items-center p-4 bg-white border rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div
+                            class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 mr-4">
+                            <i data-lucide="video" class="h-6 w-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold">Demo with TechFlow</h4>
+                            <p class="text-sm text-slate-500">10:00 AM - 11:00 AM • Maria Garcia</p>
+                        </div>
+                        <span class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-700">Confirmed</span>
+                    </div>
+                    <div
+                        class="flex items-center p-4 bg-white border rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div
+                            class="h-12 w-12 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 mr-4">
+                            <i data-lucide="phone" class="h-6 w-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold">Follow up call</h4>
+                            <p class="text-sm text-slate-500">02:00 PM - 02:15 PM • John Smith</p>
+                        </div>
+                        <span class="px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-700">Scheduled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI VIEW -->
+            <div id="view-roi" class="view-section hidden space-y-6">
+                <h1 class="text-3xl font-bold text-slate-900">ROI & Investment</h1>
+                <div class="bg-slate-900 rounded-xl p-8 text-white flex justify-between items-center">
+                    <div>
+                        <div class="text-sm text-slate-400 mb-1">Total ROI</div>
+                        <div class="text-4xl font-bold flex items-center gap-2">
+                            245% <i data-lucide="trending-up" class="h-8 w-8 text-green-400"></i>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-slate-400 mb-1">Total Net Profit</div>
+                        <div class="text-3xl font-bold text-green-400">€28,500</div>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-xl mt-8">Recent Investments</h3>
+                <div class="bg-white border rounded-xl overflow-hidden">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-500 border-b">
+                            <tr>
+                                <th class="px-6 py-4 font-medium">Concept</th>
+                                <th class="px-6 py-4 font-medium">Type</th>
+                                <th class="px-6 py-4 font-medium">Date</th>
+                                <th class="px-6 py-4 font-medium font-bold">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-6 py-4">LinkedIn Ads Q4</td>
+                                <td class="px-6 py-4">Ads</td>
+                                <td class="px-6 py-4">Nov 01, 2026</td>
+                                <td class="px-6 py-4 font-bold">€2,500</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4">Apollo.io Subscription</td>
+                                <td class="px-6 py-4">Software</td>
+                                <td class="px-6 py-4">Nov 05, 2026</td>
+                                <td class="px-6 py-4 font-bold">€150</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- LEAD DETAIL MODAL -->
+    <div id="modal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 opacity-0 transition-opacity duration-200">
+        <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl transform scale-95 transition-transform duration-200 p-6"
+            id="modal-content">
+            <div class="flex justify-between items-start mb-6 border-b pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold mb-1" id="modal-title">Maria Garcia</h2>
+                    <p class="text-slate-500" id="modal-subtitle">TechFlow</p>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-900"><i data-lucide="x"
+                        class="h-6 w-6"></i></button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <div class="col-span-1 space-y-4">
+                    <div class="p-4 border rounded-lg bg-slate-50">
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-2">Info</div>
+                        <div class="flex items-center gap-2 text-sm mb-2"><i data-lucide="mail" class="h-3 w-3"></i>
+                            email@example.com</div>
+                        <div class="flex items-center gap-2 text-sm"><i data-lucide="phone" class="h-3 w-3"></i> +1 234
+                            567</div>
+                    </div>
+                </div>
+                <div class="col-span-2">
+                    <h3 class="font-bold mb-4">Activity Timeline</h3>
+                    <div class="space-y-4 relative border-l ml-2 pl-4">
+                        <div class="relative">
+                            <div
+                                class="absolute -left-[22px] top-1 h-3 w-3 rounded-full bg-blue-500 border-2 border-white">
+                            </div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-bold">Call Logged</span>
+                                <span class="text-slate-400 text-xs">Today, 10:30 AM</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded text-sm text-slate-600">Client is interested in the Pro
+                                plan. Requested a demo.</div>
+                        </div>
+                        <div class="relative opacity-60">
+                            <div
+                                class="absolute -left-[22px] top-1 h-3 w-3 rounded-full bg-orange-500 border-2 border-white">
+                            </div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-bold">Email Sent</span>
+                                <span class="text-slate-400 text-xs">Yesterday</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded text-sm text-slate-600">Initial outreach email sent.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <input type="text" placeholder="Add a note..."
+                            class="flex-1 border bg-slate-50 rounded px-3 py-2 text-sm">
+                        <button class="px-3 py-2 bg-blue-600 text-white rounded text-sm font-medium">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        function switchView(viewName) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            // Show selected view
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+
+            // Update Nav State
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('bg-blue-50', 'text-blue-600');
+                el.classList.add('text-slate-500');
+            });
+            const activeNav = document.getElementById('nav-' + viewName);
+            activeNav.classList.remove('text-slate-500');
+            activeNav.classList.add('bg-blue-50', 'text-blue-600');
+        }
+
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(name, company) {
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-subtitle').innerText = company;
+            modal.classList.remove('hidden');
+            // Small timeout to allow transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+    </script>
+</body>
+
+</html>
